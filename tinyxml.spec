@@ -3,7 +3,7 @@ Summary:	A simple, small, C++ XML parser
 Summary(pl.UTF-8):	Prosty, mały, napisany w C++ parser XML
 Name:		tinyxml
 Version:	2.6.2
-Release:	10
+Release:	11
 License:	Zlib
 Group:		Libraries
 Source0:	https://downloads.sourceforge.net/tinyxml/%{name}_%{file_version}.tar.gz
@@ -11,6 +11,8 @@ Source0:	https://downloads.sourceforge.net/tinyxml/%{name}_%{file_version}.tar.g
 Source1:	%{name}.pc.in
 Patch0:		%{name}-flags.patch
 Patch1:		enforce-use-stl.patch
+Patch2:		CVE-2021-42260.patch
+Patch3:		CVE-2023-34194.patch
 # dead
 #URL:		http://www.grinninglizard.com/tinyxml/
 URL:		https://sourceforge.net/projects/tinyxml/
@@ -55,6 +57,8 @@ Statyczna biblioteka tinyxml.
 %setup -q -n %{name}
 %patch -P0 -p1
 %patch -P1 -p1
+%patch -P2 -p1
+%patch -P3 -p1
 
 %build
 %{__make} \
